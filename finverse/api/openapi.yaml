@@ -15020,9 +15020,9 @@ components:
         sender_type:
           $ref: "#/components/schemas/PaymentUserType"
         is_mobile:
-          default: false
           description: Whether the user is on mobile device (only makes a difference
             if payment_method_provider is KCP)
+          nullable: true
           type: boolean
         institution_id:
           description: Optional Finverse institution ID (passed through when selecting
@@ -15039,6 +15039,7 @@ components:
           maxLength: 10
           type: string
       required:
+      - is_mobile
       - payment_account_id
       - payment_method_type
       type: object

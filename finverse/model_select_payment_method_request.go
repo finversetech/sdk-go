@@ -26,7 +26,7 @@ type SelectPaymentMethodRequest struct {
 	PaymentMethodType PaymentType      `json:"payment_method_type"`
 	SenderType        *PaymentUserType `json:"sender_type,omitempty"`
 	// Whether the user is on mobile device (only makes a difference if payment_method_provider is KCP)
-	IsMobile *bool `json:"is_mobile,omitempty"`
+	IsMobile NullableBool `json:"is_mobile"`
 	// Optional Finverse institution ID (passed through when selecting KCP manual payment flow)
 	InstitutionId *string        `json:"institution_id,omitempty"`
 	KcpVaMetadata *KcpVaMetadata `json:"kcp_va_metadata,omitempty"`
@@ -41,12 +41,11 @@ type _SelectPaymentMethodRequest SelectPaymentMethodRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSelectPaymentMethodRequest(paymentAccountId string, paymentMethodType PaymentType) *SelectPaymentMethodRequest {
+func NewSelectPaymentMethodRequest(paymentAccountId string, paymentMethodType PaymentType, isMobile NullableBool) *SelectPaymentMethodRequest {
 	this := SelectPaymentMethodRequest{}
 	this.PaymentAccountId = paymentAccountId
 	this.PaymentMethodType = paymentMethodType
-	var isMobile bool = false
-	this.IsMobile = &isMobile
+	this.IsMobile = isMobile
 	return &this
 }
 
@@ -55,8 +54,6 @@ func NewSelectPaymentMethodRequest(paymentAccountId string, paymentMethodType Pa
 // but it doesn't guarantee that properties required by API are set
 func NewSelectPaymentMethodRequestWithDefaults() *SelectPaymentMethodRequest {
 	this := SelectPaymentMethodRequest{}
-	var isMobile bool = false
-	this.IsMobile = &isMobile
 	return &this
 }
 
@@ -140,36 +137,30 @@ func (o *SelectPaymentMethodRequest) SetSenderType(v PaymentUserType) {
 	o.SenderType = &v
 }
 
-// GetIsMobile returns the IsMobile field value if set, zero value otherwise.
+// GetIsMobile returns the IsMobile field value
+// If the value is explicit nil, the zero value for bool will be returned
 func (o *SelectPaymentMethodRequest) GetIsMobile() bool {
-	if o == nil || IsNil(o.IsMobile) {
+	if o == nil || o.IsMobile.Get() == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsMobile
+
+	return *o.IsMobile.Get()
 }
 
-// GetIsMobileOk returns a tuple with the IsMobile field value if set, nil otherwise
+// GetIsMobileOk returns a tuple with the IsMobile field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SelectPaymentMethodRequest) GetIsMobileOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsMobile) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsMobile, true
+	return o.IsMobile.Get(), o.IsMobile.IsSet()
 }
 
-// HasIsMobile returns a boolean if a field has been set.
-func (o *SelectPaymentMethodRequest) HasIsMobile() bool {
-	if o != nil && !IsNil(o.IsMobile) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsMobile gets a reference to the given bool and assigns it to the IsMobile field.
+// SetIsMobile sets field value
 func (o *SelectPaymentMethodRequest) SetIsMobile(v bool) {
-	o.IsMobile = &v
+	o.IsMobile.Set(&v)
 }
 
 // GetInstitutionId returns the InstitutionId field value if set, zero value otherwise.
@@ -283,9 +274,7 @@ func (o SelectPaymentMethodRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SenderType) {
 		toSerialize["sender_type"] = o.SenderType
 	}
-	if !IsNil(o.IsMobile) {
-		toSerialize["is_mobile"] = o.IsMobile
-	}
+	toSerialize["is_mobile"] = o.IsMobile.Get()
 	if !IsNil(o.InstitutionId) {
 		toSerialize["institution_id"] = o.InstitutionId
 	}
@@ -310,6 +299,7 @@ func (o *SelectPaymentMethodRequest) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"payment_account_id",
 		"payment_method_type",
+		"is_mobile",
 	}
 
 	allProperties := make(map[string]interface{})
