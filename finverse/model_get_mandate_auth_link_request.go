@@ -22,7 +22,7 @@ var _ MappedNullable = &GetMandateAuthLinkRequest{}
 // GetMandateAuthLinkRequest struct for GetMandateAuthLinkRequest
 type GetMandateAuthLinkRequest struct {
 	// Mandate ID
-	MandateId            string                        `json:"mandate_id"`
+	MandateId            string                        `json:"mandate_id" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	LinkCustomizations   MandateAuthLinkCustomizations `json:"link_customizations"`
 	AdditionalProperties map[string]interface{}
 }

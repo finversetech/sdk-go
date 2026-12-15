@@ -22,7 +22,7 @@ var _ MappedNullable = &SelectPaymentMethodRequest{}
 // SelectPaymentMethodRequest struct for SelectPaymentMethodRequest
 type SelectPaymentMethodRequest struct {
 	// The payment account ID of the selected payment method
-	PaymentAccountId  string           `json:"payment_account_id"`
+	PaymentAccountId  string           `json:"payment_account_id" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	PaymentMethodType PaymentType      `json:"payment_method_type"`
 	SenderType        *PaymentUserType `json:"sender_type,omitempty"`
 	// Whether the user is on mobile device (only makes a difference if payment_method_provider is KCP)

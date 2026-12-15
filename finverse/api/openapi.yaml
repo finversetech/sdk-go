@@ -93,6 +93,7 @@ paths:
         name: accountId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -184,6 +185,7 @@ paths:
         name: accountId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -219,6 +221,7 @@ paths:
         name: accountId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - description: The source will determine what type of balance history will be
           returned
@@ -264,6 +267,7 @@ paths:
         name: accountId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - description: default is 0
         in: query
@@ -580,6 +584,7 @@ paths:
         required: true
         schema:
           minLength: 1
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -616,6 +621,7 @@ paths:
         required: true
         schema:
           minLength: 1
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -1147,6 +1153,7 @@ paths:
         name: statementId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - description: "when true, response will be http redirect; otherwise it will\
           \ be json response with the download link"
@@ -1251,6 +1258,7 @@ paths:
         name: paymentUserId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - description: "Payment method statuses to filter for (matches underlying mandate\
           \ or card status), comma separated"
@@ -1301,6 +1309,7 @@ paths:
         name: paymentUserId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       requestBody:
         content:
@@ -1640,6 +1649,7 @@ paths:
         name: mandateId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -1847,6 +1857,7 @@ paths:
         in: query
         name: mandate_id
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - description: Deprecated - The currency the payment is made in
         in: query
@@ -1965,6 +1976,7 @@ paths:
         name: paymentId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2005,6 +2017,7 @@ paths:
         name: paymentId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       requestBody:
         content:
@@ -2129,6 +2142,7 @@ paths:
         name: mandateId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       requestBody:
         content:
@@ -2179,6 +2193,7 @@ paths:
         name: paymentId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       requestBody:
         content:
@@ -2219,6 +2234,7 @@ paths:
         name: payoutId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2309,18 +2325,22 @@ paths:
       - in: query
         name: mandate_id
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - in: query
         name: sender_account_id
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - in: query
         name: recipient_account_id
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - in: query
         name: recipient_user_id
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - in: query
         name: recipient_external_user_id
@@ -2408,6 +2428,7 @@ paths:
         name: payoutId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2437,6 +2458,7 @@ paths:
         name: payoutId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2466,6 +2488,7 @@ paths:
         name: paymentUserId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2615,6 +2638,7 @@ paths:
         name: paymentAccountId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2694,6 +2718,7 @@ paths:
         name: paymentUserId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2733,6 +2758,7 @@ paths:
         name: paymentUserId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       requestBody:
         content:
@@ -2775,6 +2801,7 @@ paths:
         name: paymentMethodId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2817,6 +2844,7 @@ paths:
         required: true
         schema:
           minLength: 1
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -2968,6 +2996,7 @@ paths:
         name: billId
         required: true
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       responses:
         "200":
@@ -3022,6 +3051,7 @@ paths:
       - in: query
         name: user_id
         schema:
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       - in: query
         name: external_user_id
@@ -5483,7 +5513,7 @@ components:
         code_challenge: code-challenge
         code_challenge_method: code-challenge-method
         login_identity_id: uhdasidasodaso
-        customization_id: AULIDGOESHERE
+        customization_id: 01ARZ3NDEKTSV4RRFFQ69G5FAV
         institution_id: hsbc-hk
         countries:
         - HKG
@@ -5583,8 +5613,9 @@ components:
         customization_id:
           description: The customization id if the customer wishes to embed it into
             link token for spawning link with their choice of stuffs
-          example: AULIDGOESHERE
+          example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
           maxLength: 100
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
         institution_id:
           description: Institution to preselect
@@ -5901,6 +5932,7 @@ components:
           description: The action id
           example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
           maxLength: 100
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       required:
       - action_id
@@ -7957,6 +7989,7 @@ components:
           type: string
         payment_method_id:
           description: ID of the payment method this pament is referring to.
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
         payment_details:
           $ref: "#/components/schemas/PaymentDetailsRequest"
@@ -7985,6 +8018,7 @@ components:
           type: string
         mandate_id:
           description: ID of the mandate this payment is referring to.
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
         transaction_reference_id:
           description: "Deprecated: Customer's ID for this transaction"
@@ -8870,6 +8904,7 @@ components:
       properties:
         account_id:
           description: The payment account id
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       required:
       - account_id
@@ -11512,6 +11547,7 @@ components:
         account_id:
           description: Merchant account ID assigned by Finverse
           maxLength: 100
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       required:
       - account_id
@@ -11523,6 +11559,7 @@ components:
         account_id:
           description: account ID assigned by Finverse
           maxLength: 100
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
       required:
       - account_id
@@ -12075,6 +12112,7 @@ components:
         mandate_id:
           description: Mandate ID
           maxLength: 100
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
         link_customizations:
           $ref: "#/components/schemas/MandateAuthLinkCustomizations"
@@ -13155,6 +13193,7 @@ components:
             Payment User ID)
           example: 01GY6H0JA7BS8EVGY56NSHFX2E
           maxLength: 100
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
         metadata:
           additionalProperties:
@@ -15014,6 +15053,7 @@ components:
         payment_account_id:
           description: The payment account ID of the selected payment method
           example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
+          pattern: "^[0-9A-HJKMNP-TV-Z]{26}$"
           type: string
         payment_method_type:
           $ref: "#/components/schemas/PaymentType"

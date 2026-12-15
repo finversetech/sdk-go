@@ -23,7 +23,7 @@ var _ MappedNullable = &ActionRequest{}
 type ActionRequest struct {
 	EncryptedCredentials EncryptedPayload `json:"encrypted_credentials"`
 	// The action id
-	ActionId             string `json:"action_id"`
+	ActionId             string `json:"action_id" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	AdditionalProperties map[string]interface{}
 }
 

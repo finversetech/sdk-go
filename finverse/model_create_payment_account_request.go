@@ -33,7 +33,7 @@ type CreatePaymentAccountRequest struct {
 	// Finverse Institution ID for the payment institution.
 	InstitutionId string `json:"institution_id"`
 	// A unique identifier generated after creating user (Finverse Payment User ID)
-	UserId               string             `json:"user_id"`
+	UserId               string             `json:"user_id" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	Metadata             *map[string]string `json:"metadata,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

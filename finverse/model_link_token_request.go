@@ -42,7 +42,7 @@ type LinkTokenRequest struct {
 	// use this to update a specific login identity
 	LoginIdentityId *string `json:"login_identity_id,omitempty"`
 	// The customization id if the customer wishes to embed it into link token for spawning link with their choice of stuffs
-	CustomizationId *string `json:"customization_id,omitempty"`
+	CustomizationId *string `json:"customization_id,omitempty" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	// Institution to preselect
 	InstitutionId *string `json:"institution_id,omitempty"`
 	// institution's country filter

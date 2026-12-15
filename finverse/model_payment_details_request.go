@@ -23,7 +23,7 @@ type PaymentDetailsRequest struct {
 	// The transaction description provided to banks, which banks will show to their customers.
 	Description *string `json:"description,omitempty"`
 	// ID of the mandate this payment is referring to.
-	MandateId *string `json:"mandate_id,omitempty"`
+	MandateId *string `json:"mandate_id,omitempty" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	// Deprecated: Customer's ID for this transaction
 	TransactionReferenceId *string `json:"transaction_reference_id,omitempty"`
 	// Customer reference for this transaction

@@ -22,7 +22,7 @@ var _ MappedNullable = &PayoutAccountRef{}
 // PayoutAccountRef struct for PayoutAccountRef
 type PayoutAccountRef struct {
 	// The payment account id
-	AccountId            string `json:"account_id"`
+	AccountId            string `json:"account_id" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	AdditionalProperties map[string]interface{}
 }
 

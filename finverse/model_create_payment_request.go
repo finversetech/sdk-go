@@ -26,7 +26,7 @@ type CreatePaymentRequest struct {
 	// The currency code as defined in ISO 4217.
 	Currency string `json:"currency"`
 	// ID of the payment method this pament is referring to.
-	PaymentMethodId      *string               `json:"payment_method_id,omitempty"`
+	PaymentMethodId      *string               `json:"payment_method_id,omitempty" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	PaymentDetails       PaymentDetailsRequest `json:"payment_details"`
 	Metadata             *map[string]string    `json:"metadata,omitempty"`
 	AdditionalProperties map[string]interface{}

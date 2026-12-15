@@ -22,7 +22,7 @@ var _ MappedNullable = &MandateSenderAccountRequest{}
 // MandateSenderAccountRequest struct for MandateSenderAccountRequest
 type MandateSenderAccountRequest struct {
 	// account ID assigned by Finverse
-	AccountId            string `json:"account_id"`
+	AccountId            string `json:"account_id" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	AdditionalProperties map[string]interface{}
 }
 
