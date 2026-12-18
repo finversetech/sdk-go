@@ -439,6 +439,8 @@ paths:
         in: query
         name: country
         schema:
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
       - description: The countries the institution belongs to
         explode: false
@@ -446,6 +448,8 @@ paths:
         name: countries
         schema:
           items:
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         style: form
@@ -1458,6 +1462,7 @@ paths:
         in: header
         name: Idempotency-Key
         schema:
+          maxLength: 100
           type: string
       requestBody:
         content:
@@ -1735,6 +1740,7 @@ paths:
         name: Idempotency-Key
         required: true
         schema:
+          maxLength: 100
           type: string
       requestBody:
         content:
@@ -1863,12 +1869,16 @@ paths:
         in: query
         name: currency
         schema:
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
       - explode: false
         in: query
         name: currencies
         schema:
           items:
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         style: form
@@ -1927,6 +1937,7 @@ paths:
         in: header
         name: Idempotency-Key
         schema:
+          maxLength: 100
           type: string
       requestBody:
         content:
@@ -2306,6 +2317,8 @@ paths:
         name: currencies
         schema:
           items:
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         style: form
@@ -2345,6 +2358,7 @@ paths:
       - in: query
         name: recipient_external_user_id
         schema:
+          maxLength: 100
           type: string
       - description: Default is 0
         in: query
@@ -2390,6 +2404,7 @@ paths:
         name: Idempotency-Key
         required: true
         schema:
+          maxLength: 100
           type: string
       requestBody:
         content:
@@ -2539,6 +2554,8 @@ paths:
         name: currencies
         schema:
           items:
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         style: form
@@ -2887,6 +2904,8 @@ paths:
         name: currencies
         schema:
           items:
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         style: form
@@ -3056,12 +3075,15 @@ paths:
       - in: query
         name: external_user_id
         schema:
+          maxLength: 100
           type: string
       - explode: false
         in: query
         name: currencies
         schema:
           items:
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         style: form
@@ -5629,6 +5651,7 @@ components:
           - SGP
           items:
             maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         user_type:
@@ -5696,6 +5719,7 @@ components:
       properties:
         ada_account_number:
           description: Account Number to use for ADA setup
+          maxLength: 100
           type: string
       type: object
     LinkTokenResponse:
@@ -7986,6 +8010,7 @@ components:
           description: The currency code as defined in ISO 4217.
           example: HKD
           maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
         payment_method_id:
           description: ID of the payment method this pament is referring to.
@@ -8014,7 +8039,7 @@ components:
         description:
           description: "The transaction description provided to banks, which banks\
             \ will show to their customers."
-          maxLength: 100
+          maxLength: 255
           type: string
         mandate_id:
           description: ID of the mandate this payment is referring to.
@@ -8022,6 +8047,7 @@ components:
           type: string
         transaction_reference_id:
           description: "Deprecated: Customer's ID for this transaction"
+          maxLength: 255
           type: string
         external_transaction_reference:
           description: Customer reference for this transaction
@@ -8858,6 +8884,8 @@ components:
           type: integer
         currency:
           description: ISO 4217 currency code of the payout
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
         confirm:
           description: "If true, the payout is immediately submitted for processing.\
@@ -8890,9 +8918,11 @@ components:
       properties:
         description:
           description: A description for the payout
+          maxLength: 255
           type: string
         external_transaction_reference:
           description: Any reference ID provided by the customer for this payout
+          maxLength: 35
           type: string
       required:
       - description
@@ -9540,6 +9570,7 @@ components:
           example: HKD
           maxLength: 3
           minLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
         link_customizations:
           $ref: "#/components/schemas/PaymentLinkCustomizations"
@@ -9551,6 +9582,7 @@ components:
           $ref: "#/components/schemas/PaymentLinkSender"
         unique_reference_id:
           description: Unique reference id to identifying the payment to be collected.
+          maxLength: 100
           minLength: 1
           type: string
         payment_setup_options:
@@ -9579,7 +9611,7 @@ components:
         external_transaction_reference: external_transaction_reference
       properties:
         description:
-          maxLength: 100
+          maxLength: 255
           type: string
         external_transaction_reference:
           description: For external invoice/transaction reference
@@ -9609,15 +9641,18 @@ components:
       properties:
         email:
           format: email
+          maxLength: 256
           type: string
         external_user_id:
           description: "Customer App's user ID, representing the end-user making the\
             \ payment."
+          maxLength: 100
           minLength: 1
           type: string
         name:
           description: Accountholder name of the sender's account
           example: Chan Li Pak
+          maxLength: 150
           minLength: 1
           type: string
       required:
@@ -11608,13 +11643,16 @@ components:
           - values
       properties:
         name:
+          maxLength: 150
           type: string
         email:
           format: email
+          maxLength: 256
           type: string
         external_user_id:
           description: "Customer App's user ID, representing the end-user making the\
             \ payment."
+          maxLength: 100
           type: string
         user_type:
           $ref: "#/components/schemas/PaymentUserType"
@@ -11798,6 +11836,8 @@ components:
       properties:
         currency:
           description: ISO currency code
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
         start_date:
           description: "YYYY-MM-DD, must be later than or the same as the date of\
@@ -11817,6 +11857,7 @@ components:
         description:
           description: "End-user facing description of the mandate (used in notifications,\
             \ and in payments if no description is provided)"
+          maxLength: 255
           type: string
       required:
       - currency
@@ -11836,9 +11877,12 @@ components:
       properties:
         dda_reference:
           description: The direct debit authorization reference
+          maxLength: 35
           type: string
         currency:
           description: ISO currency code
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
         start_date:
           description: "YYYY-MM-DD, must be later than or the same as the date of\
@@ -11856,6 +11900,7 @@ components:
         description:
           description: "End-user facing description of the mandate (used in notifications,\
             \ and in payments if no description is provided)"
+          maxLength: 255
           type: string
       required:
       - currency
@@ -11919,6 +11964,7 @@ components:
         description:
           description: "End-user facing description of the mandate (used in notifications,\
             \ and in payments if no description is provided)"
+          maxLength: 255
           type: string
       type: object
     SenderDetail:
@@ -11942,6 +11988,7 @@ components:
         values:
           description: The possible values of the detail. For e.g. A123456 for HK_ID
           items:
+            maxLength: 35
             type: string
           maxItems: 10
           type: array
@@ -12148,6 +12195,7 @@ components:
           type: string
         redirect_uri:
           description: URI to redirect to. Only needed if ui_mode = redirect
+          maxLength: 500
           type: string
       type: object
     MandateAuthLinkCustomizations:
@@ -12174,6 +12222,8 @@ components:
           - HKG
           - SGP
           items:
+            maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         institution_id:
@@ -12221,6 +12271,7 @@ components:
         redirect_uri:
           description: The URI to redirect to. Required if ui_mode is "redirect" or
             "auto_redirect"
+          maxLength: 500
           type: string
         user_type:
           description: institution's supported user_type filter
@@ -12737,7 +12788,7 @@ components:
         accountholder_name:
           description: Required if manual payment provider is HK_FPS. Not required
             for SG_PAYNOW
-          maxLength: 1024
+          maxLength: 150
           type: string
       type: object
     ManualPaymentConfirmationResponse:
@@ -13162,6 +13213,7 @@ components:
           description: Masked account number of the payment account. Optional for
             EXTERNAL_ACCOUNT type. Can be provided when account_number is not available.
             Only one of account_number or account_number_masked can be provided.
+          maxLength: 100
           type: string
         account_type:
           description: Type of payment account. Currently only allow creating external
@@ -13173,6 +13225,7 @@ components:
         accountholder_name:
           description: Accountholder name of the payment account
           example: Chan Li Pak
+          maxLength: 150
           type: string
         currencies:
           description: List of currencies supported by the payment account
@@ -13181,6 +13234,7 @@ components:
           - SGD
           items:
             maxLength: 3
+            pattern: "^[a-zA-Z]+$"
             type: string
           type: array
         institution_id:
@@ -13242,7 +13296,7 @@ components:
             tenant_default_currency: tenant_default_currency
       properties:
         name:
-          maxLength: 100
+          maxLength: 150
           type: string
         external_user_id:
           maxLength: 100
@@ -13250,6 +13304,7 @@ components:
         user_type:
           $ref: "#/components/schemas/PaymentUserType"
         email:
+          format: email
           maxLength: 256
           type: string
         user_details:
@@ -13284,6 +13339,7 @@ components:
           nullable: true
           type: boolean
         email:
+          format: email
           maxLength: 256
           nullable: true
           type: string
@@ -13293,6 +13349,7 @@ components:
           nullable: true
           type: object
         name:
+          maxLength: 150
           nullable: true
           type: string
         next_bill_update:
@@ -14077,6 +14134,7 @@ components:
         redirect_uri:
           description: "Required if user_present is true, or if ui_mode is redirect\
             \ or auto_redirect"
+          maxLength: 500
           type: string
         state:
           example: user-state-passed
@@ -15126,6 +15184,7 @@ components:
         client_id:
           type: string
         redirect_uri:
+          maxLength: 500
           type: string
       required:
       - client_id
@@ -15489,6 +15548,8 @@ components:
         last4:
           type: string
         currency:
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
         expiry_month:
           format: int32
@@ -15506,6 +15567,8 @@ components:
         country:
           description: The issuer country
           example: HK
+          maxLength: 3
+          pattern: "^[a-zA-Z]+$"
           type: string
         funding:
           $ref: "#/components/schemas/CardFundingType"

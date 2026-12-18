@@ -24,7 +24,7 @@ type MandateDetailsRequestWithDdaReference struct {
 	// The direct debit authorization reference
 	DdaReference *string `json:"dda_reference,omitempty"`
 	// ISO currency code
-	Currency string `json:"currency"`
+	Currency string `json:"currency" validate:"regexp=^[a-zA-Z]+$"`
 	// YYYY-MM-DD, must be later than or the same as the date of creation. If unspecified, default to the date of creation.
 	StartDate NullableString `json:"start_date,omitempty"`
 	// YYYY-MM-DD, must be later than the date of creation.

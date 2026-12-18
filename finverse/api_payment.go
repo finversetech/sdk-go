@@ -1645,6 +1645,9 @@ func (a *PaymentAPIService) CreateMandateForExistingSenderExecute(r PaymentAPICr
 	if r.idempotencyKey == nil {
 		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
 	}
+	if strlen(*r.idempotencyKey) > 100 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 100 elements")
+	}
 	if r.createMandateRequest == nil {
 		return localVarReturnValue, nil, reportError("createMandateRequest is required and must be specified")
 	}
@@ -2557,6 +2560,9 @@ func (a *PaymentAPIService) CreatePayoutExecute(r PaymentAPICreatePayoutRequest)
 	localVarFormParams := url.Values{}
 	if r.idempotencyKey == nil {
 		return localVarReturnValue, nil, reportError("idempotencyKey is required and must be specified")
+	}
+	if strlen(*r.idempotencyKey) > 100 {
+		return localVarReturnValue, nil, reportError("idempotencyKey must have less than 100 elements")
 	}
 	if r.createPayoutRequest == nil {
 		return localVarReturnValue, nil, reportError("createPayoutRequest is required and must be specified")

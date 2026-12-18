@@ -24,7 +24,7 @@ type CreatePayoutRequest struct {
 	// The payout amount, in the minor unit of the currency
 	Amount int32 `json:"amount"`
 	// ISO 4217 currency code of the payout
-	Currency string `json:"currency"`
+	Currency string `json:"currency" validate:"regexp=^[a-zA-Z]+$"`
 	// If true, the payout is immediately submitted for processing. If false, the payout is created in CREATED status and must be confirmed via POST /payouts/{payoutId}/confirm before it is processed.
 	Confirm          bool                `json:"confirm"`
 	PaymentDetails   CreatePayoutDetails `json:"payment_details"`

@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateCardRequestCardDetails{}
 type CreateCardRequestCardDetails struct {
 	Brand       string `json:"brand"`
 	Last4       string `json:"last4"`
-	Currency    string `json:"currency"`
+	Currency    string `json:"currency" validate:"regexp=^[a-zA-Z]+$"`
 	ExpiryMonth *int32 `json:"expiry_month,omitempty"`
 	ExpiryYear  *int32 `json:"expiry_year,omitempty"`
 	// First 6 digits of the credit card number
@@ -31,7 +31,7 @@ type CreateCardRequestCardDetails struct {
 	// The card number alias
 	CardNumberAlias *string `json:"card_number_alias,omitempty"`
 	// The issuer country
-	Country              *string          `json:"country,omitempty"`
+	Country              *string          `json:"country,omitempty" validate:"regexp=^[a-zA-Z]+$"`
 	Funding              *CardFundingType `json:"funding,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

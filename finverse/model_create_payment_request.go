@@ -24,7 +24,7 @@ type CreatePaymentRequest struct {
 	// Amount to be paid, in currency's smallest unit or “minor unit”, as defined in ISO 4217. For example, HKD 100.01 is represented as amount = 10001 (minor unit = cents). For currencies without minor units (e.g. VND, JPY), the amount is represented as is, without modification. For example, VND 15101 is represented as amount = 15101.
 	Amount int32 `json:"amount"`
 	// The currency code as defined in ISO 4217.
-	Currency string `json:"currency"`
+	Currency string `json:"currency" validate:"regexp=^[a-zA-Z]+$"`
 	// ID of the payment method this pament is referring to.
 	PaymentMethodId      *string               `json:"payment_method_id,omitempty" validate:"regexp=^[0-9A-HJKMNP-TV-Z]{26}$"`
 	PaymentDetails       PaymentDetailsRequest `json:"payment_details"`

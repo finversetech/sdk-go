@@ -899,6 +899,9 @@ func (a *LinkAPIService) TokenExecute(r LinkAPITokenRequest) (*AccessTokenRespon
 	if r.redirectUri == nil {
 		return localVarReturnValue, nil, reportError("redirectUri is required and must be specified")
 	}
+	if strlen(*r.redirectUri) > 500 {
+		return localVarReturnValue, nil, reportError("redirectUri must have less than 500 elements")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/x-www-form-urlencoded"}

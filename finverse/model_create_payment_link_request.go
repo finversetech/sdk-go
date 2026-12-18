@@ -23,7 +23,7 @@ var _ MappedNullable = &CreatePaymentLinkRequest{}
 type CreatePaymentLinkRequest struct {
 	// The amount of the payment. Expressed in currency's smallest unit or “minor unit”, as defined in ISO 4217.
 	Amount             *int32                     `json:"amount,omitempty"`
-	Currency           string                     `json:"currency"`
+	Currency           string                     `json:"currency" validate:"regexp=^[a-zA-Z]+$"`
 	LinkCustomizations *PaymentLinkCustomizations `json:"link_customizations,omitempty"`
 	Mode               PaymentLinkMode            `json:"mode"`
 	PaymentDetails     *PaymentLinkDetails        `json:"payment_details,omitempty"`
