@@ -3460,9 +3460,6 @@ components:
         token:
           example: algorithm.claims.hmac
           type: string
-        client_id:
-          example: someClientId
-          type: string
         customer_app_id:
           example: 01ARZ3NDEKTSV4RRFFQ69G5FAV
           type: string
@@ -3528,7 +3525,6 @@ components:
           example: ""
           type: string
       required:
-      - client_id
       - customer_app_id
       - login_identity_id
       - subject

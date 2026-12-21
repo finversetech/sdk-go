@@ -23,7 +23,6 @@ var _ MappedNullable = &Principal{}
 type Principal struct {
 	Subject                   string                     `json:"subject"`
 	Token                     *string                    `json:"token,omitempty"`
-	ClientId                  string                     `json:"client_id"`
 	CustomerAppId             string                     `json:"customer_app_id"`
 	LoginIdentityId           string                     `json:"login_identity_id"`
 	CustomizationId           *string                    `json:"customization_id,omitempty"`
@@ -58,10 +57,9 @@ type _Principal Principal
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPrincipal(subject string, clientId string, customerAppId string, loginIdentityId string) *Principal {
+func NewPrincipal(subject string, customerAppId string, loginIdentityId string) *Principal {
 	this := Principal{}
 	this.Subject = subject
-	this.ClientId = clientId
 	this.CustomerAppId = customerAppId
 	this.LoginIdentityId = loginIdentityId
 	return &this
@@ -129,30 +127,6 @@ func (o *Principal) HasToken() bool {
 // SetToken gets a reference to the given string and assigns it to the Token field.
 func (o *Principal) SetToken(v string) {
 	o.Token = &v
-}
-
-// GetClientId returns the ClientId field value
-func (o *Principal) GetClientId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ClientId
-}
-
-// GetClientIdOk returns a tuple with the ClientId field value
-// and a boolean to check if the value has been set.
-func (o *Principal) GetClientIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.ClientId, true
-}
-
-// SetClientId sets field value
-func (o *Principal) SetClientId(v string) {
-	o.ClientId = v
 }
 
 // GetCustomerAppId returns the CustomerAppId field value
@@ -889,7 +863,6 @@ func (o Principal) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Token) {
 		toSerialize["token"] = o.Token
 	}
-	toSerialize["client_id"] = o.ClientId
 	toSerialize["customer_app_id"] = o.CustomerAppId
 	toSerialize["login_identity_id"] = o.LoginIdentityId
 	if !IsNil(o.CustomizationId) {
@@ -969,7 +942,6 @@ func (o *Principal) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"subject",
-		"client_id",
 		"customer_app_id",
 		"login_identity_id",
 	}
@@ -1003,7 +975,6 @@ func (o *Principal) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "subject")
 		delete(additionalProperties, "token")
-		delete(additionalProperties, "client_id")
 		delete(additionalProperties, "customer_app_id")
 		delete(additionalProperties, "login_identity_id")
 		delete(additionalProperties, "customization_id")
