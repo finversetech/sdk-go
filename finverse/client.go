@@ -51,6 +51,8 @@ type APIClient struct {
 
 	// API Services
 
+	BankFeedAPI BankFeedAPI
+
 	CustomerAPI CustomerAPI
 
 	LinkAPI LinkAPI
@@ -78,6 +80,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
+	c.BankFeedAPI = (*BankFeedAPIService)(&c.common)
 	c.CustomerAPI = (*CustomerAPIService)(&c.common)
 	c.LinkAPI = (*LinkAPIService)(&c.common)
 	c.LoginIdentityAPI = (*LoginIdentityAPIService)(&c.common)

@@ -25,6 +25,8 @@ tags:
   name: link
 - description: Payment endpoints
   name: payment
+- description: Bank feed endpoints
+  name: bank_feed
 paths:
   /jwks:
     get:
@@ -1780,6 +1782,87 @@ paths:
       tags:
       - payment
       x-codegen-request-body-name: createMandateRequest
+  /bank_feed/transactions:
+    get:
+      description: "List the bank feed transactions of the customer, newest first.\
+        \ The response also has the bank feed accounts of the returned transactions."
+      operationId: listBankFeedTransactions
+      parameters:
+      - description: "ISO format (YYYY-MM-DD), inclusive. The API compares this date\
+          \ with the transaction time in UTC. A transaction without a transaction\
+          \ time never matches this filter."
+        in: query
+        name: date_from
+        schema:
+          format: date
+          type: string
+      - description: "ISO format (YYYY-MM-DD), inclusive. The API compares this date\
+          \ with the transaction time in UTC. A transaction without a transaction\
+          \ time never matches this filter."
+        in: query
+        name: date_to
+        schema:
+          format: date
+          type: string
+      - description: Return only the transactions of this bank feed account
+        in: query
+        name: account_id
+        schema:
+          type: string
+      - in: query
+        name: offset
+        schema:
+          default: 0
+          minimum: 0
+          type: integer
+      - in: query
+        name: limit
+        schema:
+          default: 500
+          maximum: 1000
+          minimum: 1
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListBankFeedTransactionsResponse"
+          description: Successful
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrBodyModelV2"
+          description: Invalid Request
+      security:
+      - Oauth2:
+        - bankFeedTransaction:list
+      tags:
+      - bank_feed
+  /bank_feed/accounts:
+    get:
+      description: "List the bank feed accounts of the customer, newest first. Returns\
+        \ at most 1,000 accounts."
+      operationId: listBankFeedAccounts
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListBankFeedAccountsResponse"
+          description: Successful
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrBodyModelV2"
+          description: Invalid Request
+      security:
+      - Oauth2:
+        - bankFeedAccount:list
+      tags:
+      - bank_feed
   /payments:
     get:
       description: List Payments
@@ -4469,6 +4552,290 @@ components:
           type: string
       required:
       - value
+      type: object
+    BankFeedAmount:
+      example:
+        currency: SGD
+        value: 10050
+      properties:
+        currency:
+          example: SGD
+          type: string
+        value:
+          description: "The amount in the currency's smallest unit, or \"minor unit\"\
+            , as defined in ISO 4217. For example, SGD 100.50 is 10050. A debit is\
+            \ negative."
+          example: 10050
+          type: integer
+      required:
+      - currency
+      - value
+      type: object
+    BankFeedAccount:
+      example:
+        account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+        account_name: Savings Account
+        account_currency: SGD
+        account_number: "1234567890"
+        account_number_masked: XXXXXX7890
+        account_type:
+          type: UNKNOWN
+          subtype: SAVINGS
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        account_id:
+          example: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          type: string
+        account_name:
+          example: Savings Account
+          type: string
+        account_currency:
+          example: SGD
+          type: string
+        account_number:
+          example: "1234567890"
+          type: string
+        account_number_masked:
+          example: XXXXXX7890
+          type: string
+        account_type:
+          $ref: "#/components/schemas/AccountType"
+        created_at:
+          format: date-time
+          nullable: true
+          type: string
+        updated_at:
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - account_currency
+      - account_id
+      - account_name
+      - account_number
+      - account_number_masked
+      - account_type
+      type: object
+    BankFeedTransactionDetails:
+      description: "For transactions from the United Overseas Bank (UOB) API, the\
+        \ response does not include counterparty_name, fps_reference, type or subtype.\
+        \ For transactions from other banks, it includes each of these fields if the\
+        \ bank shows a value."
+      example:
+        bank_reference: FRN20240312PAYC0111547753897
+        counterparty_name: counterparty_name
+        fps_reference: fps_reference
+        type: type
+        subtype: subtype
+      properties:
+        bank_reference:
+          description: The reference that the bank gives the transaction
+          example: FRN20240312PAYC0111547753897
+          type: string
+        counterparty_name:
+          description: The name of the other party
+          type: string
+        fps_reference:
+          description: "The reference of a payment on FPS, the Hong Kong Faster Payment\
+            \ System"
+          type: string
+        type:
+          description: The transaction type that the bank shows
+          type: string
+        subtype:
+          description: The transaction subtype that the bank shows
+          type: string
+      type: object
+    BankFeedTransaction:
+      example:
+        transaction_id: 01HYCM0QH9RAJRGQNQ90CV8DF0
+        account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+        amount:
+          currency: SGD
+          value: 10050
+        description: Inward Trf- Fast OTHR XD2
+        posted_date: 2000-01-23
+        transaction_time: 2000-01-23T04:56:07.000+00:00
+        transaction_reference: "67891234"
+        transaction_details:
+          bank_reference: FRN20240312PAYC0111547753897
+          counterparty_name: counterparty_name
+          fps_reference: fps_reference
+          type: type
+          subtype: subtype
+        is_reconciled: true
+        payment_id: 01JC8ZK3Q6V1M0WQ4R7T2Y9B5N
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        transaction_id:
+          example: 01HYCM0QH9RAJRGQNQ90CV8DF0
+          type: string
+        account_id:
+          description: The bank feed account of the transaction. It is an empty string
+            if Finverse saved the transaction without an account.
+          example: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          type: string
+        amount:
+          $ref: "#/components/schemas/BankFeedAmount"
+        description:
+          example: Inward Trf- Fast OTHR XD2
+          type: string
+        posted_date:
+          format: date
+          type: string
+        transaction_time:
+          format: date-time
+          nullable: true
+          type: string
+        transaction_reference:
+          example: "67891234"
+          type: string
+        transaction_details:
+          $ref: "#/components/schemas/BankFeedTransactionDetails"
+        is_reconciled:
+          type: boolean
+        payment_id:
+          description: The payment that the transaction is reconciled with
+          example: 01JC8ZK3Q6V1M0WQ4R7T2Y9B5N
+          type: string
+        created_at:
+          format: date-time
+          nullable: true
+          type: string
+        updated_at:
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - account_id
+      - amount
+      - description
+      - is_reconciled
+      - posted_date
+      - transaction_details
+      - transaction_id
+      type: object
+    ListBankFeedTransactionsResponse:
+      example:
+        accounts:
+        - account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          account_name: Savings Account
+          account_currency: SGD
+          account_number: "1234567890"
+          account_number_masked: XXXXXX7890
+          account_type:
+            type: UNKNOWN
+            subtype: SAVINGS
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        - account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          account_name: Savings Account
+          account_currency: SGD
+          account_number: "1234567890"
+          account_number_masked: XXXXXX7890
+          account_type:
+            type: UNKNOWN
+            subtype: SAVINGS
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        transactions:
+        - transaction_id: 01HYCM0QH9RAJRGQNQ90CV8DF0
+          account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          amount:
+            currency: SGD
+            value: 10050
+          description: Inward Trf- Fast OTHR XD2
+          posted_date: 2000-01-23
+          transaction_time: 2000-01-23T04:56:07.000+00:00
+          transaction_reference: "67891234"
+          transaction_details:
+            bank_reference: FRN20240312PAYC0111547753897
+            counterparty_name: counterparty_name
+            fps_reference: fps_reference
+            type: type
+            subtype: subtype
+          is_reconciled: true
+          payment_id: 01JC8ZK3Q6V1M0WQ4R7T2Y9B5N
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        - transaction_id: 01HYCM0QH9RAJRGQNQ90CV8DF0
+          account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          amount:
+            currency: SGD
+            value: 10050
+          description: Inward Trf- Fast OTHR XD2
+          posted_date: 2000-01-23
+          transaction_time: 2000-01-23T04:56:07.000+00:00
+          transaction_reference: "67891234"
+          transaction_details:
+            bank_reference: FRN20240312PAYC0111547753897
+            counterparty_name: counterparty_name
+            fps_reference: fps_reference
+            type: type
+            subtype: subtype
+          is_reconciled: true
+          payment_id: 01JC8ZK3Q6V1M0WQ4R7T2Y9B5N
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        total_transactions: 0
+      properties:
+        accounts:
+          description: "The bank feed accounts of the transactions in this response,\
+            \ newest first"
+          items:
+            $ref: "#/components/schemas/BankFeedAccount"
+          type: array
+        transactions:
+          items:
+            $ref: "#/components/schemas/BankFeedTransaction"
+          type: array
+        total_transactions:
+          description: The number of transactions that match the filters
+          type: integer
+      required:
+      - accounts
+      - total_transactions
+      - transactions
+      type: object
+    ListBankFeedAccountsResponse:
+      example:
+        accounts:
+        - account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          account_name: Savings Account
+          account_currency: SGD
+          account_number: "1234567890"
+          account_number_masked: XXXXXX7890
+          account_type:
+            type: UNKNOWN
+            subtype: SAVINGS
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        - account_id: 01HYCM02F2WZ4BXTBW2GS0YAVD
+          account_name: Savings Account
+          account_currency: SGD
+          account_number: "1234567890"
+          account_number_masked: XXXXXX7890
+          account_type:
+            type: UNKNOWN
+            subtype: SAVINGS
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        total_accounts: 0
+      properties:
+        accounts:
+          description: "The newest 1,000 bank feed accounts, newest first"
+          items:
+            $ref: "#/components/schemas/BankFeedAccount"
+          type: array
+        total_accounts:
+          description: "The number of bank feed accounts of the customer, even if\
+            \ the customer has more than 1,000"
+          type: integer
+      required:
+      - accounts
+      - total_accounts
       type: object
     Transaction:
       example:

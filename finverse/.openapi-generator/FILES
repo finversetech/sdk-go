@@ -1,5 +1,6 @@
 .openapi-generator-ignore
 api/openapi.yaml
+api_bank_feed.go
 api_customer.go
 api_link.go
 api_login_identity.go
@@ -30,6 +31,10 @@ model_bad_request_model_error.go
 model_bad_request_model_v2.go
 model_bad_request_model_v2_error.go
 model_balance_history.go
+model_bank_feed_account.go
+model_bank_feed_amount.go
+model_bank_feed_transaction.go
+model_bank_feed_transaction_details.go
 model_bank_transfer_details.go
 model_bill_details.go
 model_bill_integration_metadata.go
@@ -136,6 +141,8 @@ model_link_token_request.go
 model_link_token_response.go
 model_link_token_user_configs.go
 model_list_accounts_response.go
+model_list_bank_feed_accounts_response.go
+model_list_bank_feed_transactions_response.go
 model_list_bills_response.go
 model_list_cards_details_response.go
 model_list_disputes_response.go
