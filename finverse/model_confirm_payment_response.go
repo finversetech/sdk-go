@@ -21,8 +21,10 @@ var _ MappedNullable = &ConfirmPaymentResponse{}
 
 // ConfirmPaymentResponse struct for ConfirmPaymentResponse
 type ConfirmPaymentResponse struct {
-	Success              bool `json:"success"`
-	AdditionalProperties map[string]interface{}
+	Success bool `json:"success"`
+	// Secret token which lets the end user's browser reuse the payment method, only present when a new token was created
+	PaymentMethodReuseToken *string `json:"payment_method_reuse_token,omitempty"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _ConfirmPaymentResponse ConfirmPaymentResponse
@@ -69,6 +71,38 @@ func (o *ConfirmPaymentResponse) SetSuccess(v bool) {
 	o.Success = v
 }
 
+// GetPaymentMethodReuseToken returns the PaymentMethodReuseToken field value if set, zero value otherwise.
+func (o *ConfirmPaymentResponse) GetPaymentMethodReuseToken() string {
+	if o == nil || IsNil(o.PaymentMethodReuseToken) {
+		var ret string
+		return ret
+	}
+	return *o.PaymentMethodReuseToken
+}
+
+// GetPaymentMethodReuseTokenOk returns a tuple with the PaymentMethodReuseToken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConfirmPaymentResponse) GetPaymentMethodReuseTokenOk() (*string, bool) {
+	if o == nil || IsNil(o.PaymentMethodReuseToken) {
+		return nil, false
+	}
+	return o.PaymentMethodReuseToken, true
+}
+
+// HasPaymentMethodReuseToken returns a boolean if a field has been set.
+func (o *ConfirmPaymentResponse) HasPaymentMethodReuseToken() bool {
+	if o != nil && !IsNil(o.PaymentMethodReuseToken) {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentMethodReuseToken gets a reference to the given string and assigns it to the PaymentMethodReuseToken field.
+func (o *ConfirmPaymentResponse) SetPaymentMethodReuseToken(v string) {
+	o.PaymentMethodReuseToken = &v
+}
+
 func (o ConfirmPaymentResponse) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -80,6 +114,9 @@ func (o ConfirmPaymentResponse) MarshalJSON() ([]byte, error) {
 func (o ConfirmPaymentResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["success"] = o.Success
+	if !IsNil(o.PaymentMethodReuseToken) {
+		toSerialize["payment_method_reuse_token"] = o.PaymentMethodReuseToken
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -124,6 +161,7 @@ func (o *ConfirmPaymentResponse) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "success")
+		delete(additionalProperties, "payment_method_reuse_token")
 		o.AdditionalProperties = additionalProperties
 	}
 

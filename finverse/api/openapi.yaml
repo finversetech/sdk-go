@@ -6186,6 +6186,10 @@ components:
         success:
           example: true
           type: boolean
+        payment_method_reuse_token:
+          description: "Secret token which lets the end user's browser reuse the payment\
+            \ method, only present when a new token was created"
+          type: string
       required:
       - success
       type: object
@@ -15533,6 +15537,14 @@ components:
           type: string
         processor_redirect_uri:
           description: URL to redirect to for making the payment
+          type: string
+        payment_method_id:
+          description: "ID of the payment method being set up, only present when a\
+            \ stored payment method was created"
+          type: string
+        payment_method_reuse_token:
+          description: "Secret token which lets the end user's browser reuse the payment\
+            \ method, only present when a new token was created"
           type: string
       type: object
     token_request:

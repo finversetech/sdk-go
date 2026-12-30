@@ -27,7 +27,11 @@ type SelectPaymentMethodResponse struct {
 	MandateProcessorRedirectUri *string `json:"mandate_processor_redirect_uri,omitempty"`
 	// URL to redirect to for making the payment
 	ProcessorRedirectUri *string `json:"processor_redirect_uri,omitempty"`
-	AdditionalProperties map[string]interface{}
+	// ID of the payment method being set up, only present when a stored payment method was created
+	PaymentMethodId *string `json:"payment_method_id,omitempty"`
+	// Secret token which lets the end user's browser reuse the payment method, only present when a new token was created
+	PaymentMethodReuseToken *string `json:"payment_method_reuse_token,omitempty"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _SelectPaymentMethodResponse SelectPaymentMethodResponse
@@ -177,6 +181,70 @@ func (o *SelectPaymentMethodResponse) SetProcessorRedirectUri(v string) {
 	o.ProcessorRedirectUri = &v
 }
 
+// GetPaymentMethodId returns the PaymentMethodId field value if set, zero value otherwise.
+func (o *SelectPaymentMethodResponse) GetPaymentMethodId() string {
+	if o == nil || IsNil(o.PaymentMethodId) {
+		var ret string
+		return ret
+	}
+	return *o.PaymentMethodId
+}
+
+// GetPaymentMethodIdOk returns a tuple with the PaymentMethodId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectPaymentMethodResponse) GetPaymentMethodIdOk() (*string, bool) {
+	if o == nil || IsNil(o.PaymentMethodId) {
+		return nil, false
+	}
+	return o.PaymentMethodId, true
+}
+
+// HasPaymentMethodId returns a boolean if a field has been set.
+func (o *SelectPaymentMethodResponse) HasPaymentMethodId() bool {
+	if o != nil && !IsNil(o.PaymentMethodId) {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentMethodId gets a reference to the given string and assigns it to the PaymentMethodId field.
+func (o *SelectPaymentMethodResponse) SetPaymentMethodId(v string) {
+	o.PaymentMethodId = &v
+}
+
+// GetPaymentMethodReuseToken returns the PaymentMethodReuseToken field value if set, zero value otherwise.
+func (o *SelectPaymentMethodResponse) GetPaymentMethodReuseToken() string {
+	if o == nil || IsNil(o.PaymentMethodReuseToken) {
+		var ret string
+		return ret
+	}
+	return *o.PaymentMethodReuseToken
+}
+
+// GetPaymentMethodReuseTokenOk returns a tuple with the PaymentMethodReuseToken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectPaymentMethodResponse) GetPaymentMethodReuseTokenOk() (*string, bool) {
+	if o == nil || IsNil(o.PaymentMethodReuseToken) {
+		return nil, false
+	}
+	return o.PaymentMethodReuseToken, true
+}
+
+// HasPaymentMethodReuseToken returns a boolean if a field has been set.
+func (o *SelectPaymentMethodResponse) HasPaymentMethodReuseToken() bool {
+	if o != nil && !IsNil(o.PaymentMethodReuseToken) {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentMethodReuseToken gets a reference to the given string and assigns it to the PaymentMethodReuseToken field.
+func (o *SelectPaymentMethodResponse) SetPaymentMethodReuseToken(v string) {
+	o.PaymentMethodReuseToken = &v
+}
+
 func (o SelectPaymentMethodResponse) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -198,6 +266,12 @@ func (o SelectPaymentMethodResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ProcessorRedirectUri) {
 		toSerialize["processor_redirect_uri"] = o.ProcessorRedirectUri
+	}
+	if !IsNil(o.PaymentMethodId) {
+		toSerialize["payment_method_id"] = o.PaymentMethodId
+	}
+	if !IsNil(o.PaymentMethodReuseToken) {
+		toSerialize["payment_method_reuse_token"] = o.PaymentMethodReuseToken
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -225,6 +299,8 @@ func (o *SelectPaymentMethodResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "card_processor_redirect_uri")
 		delete(additionalProperties, "mandate_processor_redirect_uri")
 		delete(additionalProperties, "processor_redirect_uri")
+		delete(additionalProperties, "payment_method_id")
+		delete(additionalProperties, "payment_method_reuse_token")
 		o.AdditionalProperties = additionalProperties
 	}
 
