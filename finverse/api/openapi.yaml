@@ -9949,6 +9949,7 @@ components:
           $ref: "#/components/schemas/PaymentLinkSender"
         unique_reference_id:
           description: Unique reference id to identifying the payment to be collected.
+          maxLength: 255
           minLength: 1
           type: string
         payment_setup_options:
